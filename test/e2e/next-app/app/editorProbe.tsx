@@ -18,7 +18,7 @@ export default function EditorProbe() {
         defaultValue="const answer = 42;"
         defaultLanguage="typescript"
         onMount={(editor, mountedMonaco) => {
-          void editor;
+          editor;
           setEditorStatus(mountedMonaco.editor ? 'editor-ok' : 'editor-mismatch');
         }}
       />
@@ -29,7 +29,7 @@ export default function EditorProbe() {
         modified="const answer = 42;"
         language="typescript"
         onMount={(editor, mountedMonaco) => {
-          void editor;
+          editor;
           setDiffStatus(mountedMonaco.editor ? 'diff-ok' : 'diff-mismatch');
         }}
       />
