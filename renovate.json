@@ -1,19 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Where the Renovate app is installed for all repositories, it skips a fork unless a file with exactly this name (not renovate.jsonc) enables forkProcessing",
-  "extends": [
-    "github>WillBooster/willbooster-configs:renovate.jsonc"
-  ],
+  "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
   "forkProcessing": "enabled",
   "packageRules": [
     {
       "description": "The types must match the runtime that the loader loads by default, which test/unit/monacoVersion.spec.ts checks, so both arrive in one pull request, also when one of them is a major update",
       "groupName": "monaco",
       "groupSlug": "monaco",
-      "matchPackageNames": [
-        "@willbooster/monaco-loader",
-        "monaco-editor"
-      ],
+      "matchPackageNames": ["@willbooster/monaco-loader", "monaco-editor"],
       "separateMajorMinor": false
     }
   ]
