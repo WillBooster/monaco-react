@@ -2,5 +2,29 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Where the Renovate app is installed for all repositories, it skips a fork unless a file with exactly this name (not renovate.jsonc) enables forkProcessing",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
-  "forkProcessing": "enabled"
+  "forkProcessing": "enabled",
+  "customDatasources": {
+    "monaco-loader": {
+      "description": "The Monaco versions that loader releases load by default, each dated by the first such release so that minimumReleaseAge still applies",
+      "defaultRegistryUrlTemplate": "https://registry.npmjs.org/@willbooster/monaco-loader",
+      "transformTemplates": [
+        "{\"releases\": $distinct(versions.*.dependencies.\"monaco-editor\").($monaco := $; {\"version\": $monaco, \"releaseTimestamp\": $sort($$.versions.*[dependencies.\"monaco-editor\" = $monaco].$lookup($$.time, version))[0]})}"
+      ]
+    }
+  },
+  "packageRules": [
+    {
+      "description": "The types must match the runtime that the loader loads by default, which test/unit/monacoVersion.spec.ts checks, so both arrive in one pull request, also when one of them is a major update; Renovate leaves a member out while its release is too young, so the loader waits as long as monaco-editor, which counts from the same loader release",
+      "groupName": "monaco",
+      "groupSlug": "monaco",
+      "matchPackageNames": ["@willbooster/monaco-loader", "monaco-editor"],
+      "separateMajorMinor": false,
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "A version that no loader release loads would fail that test and hold back the loader update in the same pull request",
+      "matchPackageNames": ["monaco-editor"],
+      "overrideDatasource": "custom.monaco-loader"
+    }
+  ]
 }
