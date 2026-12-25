@@ -14,11 +14,12 @@
   },
   "packageRules": [
     {
-      "description": "The types must match the runtime that the loader loads by default, which test/unit/monacoVersion.spec.ts checks, so both arrive in one pull request, also when one of them is a major update",
+      "description": "The types must match the runtime that the loader loads by default, which test/unit/monacoVersion.spec.ts checks, so both arrive in one pull request, also when one of them is a major update; Renovate leaves a member out while its release is too young, so the loader waits as long as monaco-editor, which counts from the same loader release",
       "groupName": "monaco",
       "groupSlug": "monaco",
       "matchPackageNames": ["@willbooster/monaco-loader", "monaco-editor"],
-      "separateMajorMinor": false
+      "separateMajorMinor": false,
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "A version that no loader release loads would fail that test and hold back the loader update in the same pull request",
