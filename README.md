@@ -20,7 +20,7 @@ yarn add @willbooster/monaco-react
 
 TypeScript consumers need a `moduleResolution` of `bundler`, `node16`, or `nodenext`. `monaco-editor` 0.58.0 exposes its types only through its `exports` map — its legacy `typings` field points at a file that is not in the published tarball — so the legacy `node10` resolution cannot find them.
 
-By default, the editor loads `monaco-editor` 0.58.0 at runtime. It does not load remote images in the Markdown that it renders (e.g., hovers and suggestion details) unless the `markdownImages.allowedOrigins` editor option allows their origins. See the [Monaco changelog](https://github.com/microsoft/monaco-editor/blob/v0.58.0/CHANGELOG.md) for the other changes and the [README of `@willbooster/monaco-loader`](https://github.com/WillBooster/monaco-loader#upgrading-to-monaco-editor-0580) for how to stay on 0.56.0.
+By default, the editor loads `monaco-editor` 0.58.0 at runtime. It does not load remote images in the Markdown that it renders (e.g., hovers and suggestion details) unless the `markdownImages.allowedOrigins` editor option allows their origins. See the [Monaco changelog](https://github.com/microsoft/monaco-editor/blob/v0.58.0/CHANGELOG.md) for the other changes. To stay on 0.56.0, use version 2 of this package, whose types and runtime both have that version.
 
 ## Usage
 
